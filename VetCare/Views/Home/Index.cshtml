@@ -1,0 +1,23 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="p-5 mb-4 bg-light rounded-3">
+    <div class="container-fluid py-3">
+        <h1 class="display-5 fw-bold">VetCare'e hoş geldiniz</h1>
+        <p class="col-md-8 fs-5">Sakarya'daki kliniğimizde evcil dostlarınızın sağlık ve bakım süreçlerini kolayca takip edin.</p>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a class="btn btn-success btn-lg" asp-action="Member">Hesabıma git</a>
+        }
+        else
+        {
+            <a class="btn btn-success btn-lg" asp-area="Identity" asp-controller="Account" asp-action="Register">Hemen üye olun</a>
+        }
+    </div>
+</div>
+<div class="row g-3">
+    <div class="col-md-4"><div class="card h-100"><div class="card-body"><h2 class="h5">Sağlık takibi</h2><p class="mb-0">Muayene ve aşı kayıtlarınızı tek yerde tutun.</p></div></div></div>
+    <div class="col-md-4"><div class="card h-100"><div class="card-body"><h2 class="h5">Randevu planlama</h2><p class="mb-0">Veteriner kliniği hizmetleri için randevularınızı yönetin.</p></div></div></div>
+    <div class="col-md-4"><div class="card h-100"><div class="card-body"><h2 class="h5">Güvenli hesap</h2><p class="mb-0">Her üye yalnızca kendi evcil hayvan kayıtlarını görür.</p></div></div></div>
+</div>

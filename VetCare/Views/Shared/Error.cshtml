@@ -1,0 +1,23 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "Hata";
+}
+
+<h1 class="text-danger">Bir hata oluştu.</h1>
+<h2 class="text-danger">İsteğiniz işlenirken beklenmeyen bir sorun oluştu.</h2>
+
+@if (Model.ShowRequestId)
+{
+    <p>
+        <strong>İstek numarası:</strong> <code>@Model.RequestId</code>
+    </p>
+}
+
+<h3>Geliştirme ortamı</h3>
+<p>
+    Yerel geliştirme sırasında hata ayrıntıları uygulama günlüklerinden incelenebilir.
+</p>
+<p>
+    <strong>Geliştirme ortamını dağıtılmış uygulamalarda etkinleştirmeyin.</strong>
+    Ayrıntılı hata mesajları hassas bilgileri açığa çıkarabilir.
+</p>

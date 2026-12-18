@@ -2,7 +2,7 @@
 
 | Öğrenci numarası | Adı soyadı | Ders grubu | GitHub deposu |
 | --- | --- | --- | --- |
-| G231210034 | Bedirhan AVŞAR | Web Programlama | [MrBedoo/VeterinerWeb](https://github.com/MrBedoo/VeterinerWeb) |
+| G231210034 | Bedirhan AVŞAR | 2A | [MrBedoo/VeterinerWeb](https://github.com/MrBedoo/VeterinerWeb) |
 
 ## Projenin amacı
 

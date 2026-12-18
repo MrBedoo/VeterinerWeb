@@ -1,0 +1,3 @@
+@model IEnumerable<VetCare.Models.Entities.ApplicationUser>
+@{ViewData["Title"]="Üyeler";}
+<h1>Üyeler</h1><table class="table"><thead><tr><th>Ad soyad</th><th>E-posta</th><th>Telefon</th></tr></thead><tbody>@foreach(var x in Model){<tr><td>@x.FirstName @x.LastName</td><td>@x.Email</td><td>@x.PhoneNumber</td></tr>}</tbody></table>

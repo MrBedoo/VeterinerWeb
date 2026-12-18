@@ -1,0 +1,7 @@
+@model IEnumerable<VetCare.Models.Entities.Pet>
+@{ ViewData["Title"] = "Hayvanlarım"; }
+<div class="d-flex justify-content-between"><h1>Hayvanlarım</h1><a asp-action="Create" class="btn btn-success">Yeni hayvan</a></div>
+@if (TempData["Success"] is string success) { <div class="alert alert-success">@success</div> }
+<table class="table table-striped"><thead><tr><th>Ad</th><th>Tür</th><th>Irk</th><th>Doğum tarihi</th><th>Kilo</th><th></th></tr></thead><tbody>
+@foreach (var pet in Model) { <tr><td>@pet.Name</td><td>@pet.Species</td><td>@pet.Breed</td><td>@pet.BirthDate?.ToString("dd.MM.yyyy")</td><td>@pet.WeightKg?.ToString("0.##") kg</td><td><a asp-action="Details" asp-route-id="@pet.Id">Detay</a> | <a asp-action="Edit" asp-route-id="@pet.Id">Düzenle</a> | <a asp-action="Delete" asp-route-id="@pet.Id">Sil</a></td></tr> }
+</tbody></table>

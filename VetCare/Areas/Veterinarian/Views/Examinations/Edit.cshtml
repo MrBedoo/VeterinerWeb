@@ -1,0 +1,3 @@
+@model VetCare.Models.Entities.ExaminationNote
+@{ViewData["Title"]="Muayene notu düzenle";}
+<h1>Muayene notunu düzenle</h1><form method="post"><input type="hidden" name="id" value="@Model.Id"/><div class="mb-2"><label>Belirtiler</label><textarea name="symptoms" class="form-control">@Model.Symptoms</textarea></div><div class="mb-2"><label>Teşhis</label><textarea name="diagnosis" class="form-control">@Model.Diagnosis</textarea></div><div class="mb-2"><label>Tedavi</label><textarea name="treatment" class="form-control">@Model.Treatment</textarea></div><div class="mb-2"><label>Öneriler</label><textarea name="recommendations" class="form-control">@Model.Recommendations</textarea></div><button class="btn btn-primary">Kaydet</button></form>

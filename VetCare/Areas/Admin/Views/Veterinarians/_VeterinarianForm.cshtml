@@ -1,0 +1,8 @@
+@model VetCare.ViewModels.VeterinarianFormViewModel
+<div class="mb-2"><label asp-for="Email"></label><input asp-for="Email" class="form-control" disabled="@(Model.Id>0)"/><span asp-validation-for="Email" class="text-danger"></span></div>
+<div class="mb-2"><label asp-for="FirstName"></label><input asp-for="FirstName" class="form-control"/><span asp-validation-for="FirstName" class="text-danger"></span></div>
+<div class="mb-2"><label asp-for="LastName"></label><input asp-for="LastName" class="form-control"/><span asp-validation-for="LastName" class="text-danger"></span></div>
+<div class="mb-2"><label asp-for="Biography"></label><textarea asp-for="Biography" class="form-control"></textarea></div>
+<div class="form-check mb-2"><input asp-for="IsActive" class="form-check-input"/><label asp-for="IsActive"></label></div>
+<div class="mb-2"><label>Uzmanlıklar</label><select asp-for="SpecialtyIds" asp-items="(IEnumerable<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>)ViewBag.Specialties" class="form-select" multiple></select></div>
+<div class="mb-2"><label>Verdiği hizmetler</label><select asp-for="ServiceIds" asp-items="(IEnumerable<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>)ViewBag.Services" class="form-select" multiple></select></div>

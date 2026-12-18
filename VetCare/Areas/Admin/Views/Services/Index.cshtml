@@ -1,0 +1,5 @@
+@model IEnumerable<VetCare.Models.Entities.Service>
+@{ ViewData["Title"]="Hizmetler"; }
+<div class="d-flex justify-content-between"><h1>Hizmetler</h1><a asp-action="Create" class="btn btn-success">Yeni hizmet</a></div>
+@if(TempData["Success"] is string ok){<div class="alert alert-success">@ok</div>}@if(TempData["Error"] is string err){<div class="alert alert-warning">@err</div>}
+<table class="table"><thead><tr><th>Ad</th><th>Süre</th><th>Ücret</th><th>Durum</th><th></th></tr></thead><tbody>@foreach(var x in Model){<tr><td>@x.Name</td><td>@x.DurationMinutes dk</td><td>@x.Price.ToString("C")</td><td>@(x.IsActive?"Aktif":"Pasif")</td><td><a asp-action="Details" asp-route-id="@x.Id">Detay</a> | <a asp-action="Edit" asp-route-id="@x.Id">Düzenle</a> | <a asp-action="Delete" asp-route-id="@x.Id">Sil</a></td></tr>}</tbody></table>

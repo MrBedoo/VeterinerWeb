@@ -1,0 +1,17 @@
+@using VetCare.Models.Entities
+@{ ViewData["Title"] = "Sağlık geçmişi";
+var pets = (IEnumerable<Pet>)ViewBag.Pets;
+var selected = (Pet?)ViewBag.Selected;
+var vaccinations = (IEnumerable<VaccinationRecord>)ViewBag.Vaccinations;
+var examinations = (IEnumerable<Appointment>)ViewBag.Examinations;
+var today = (DateOnly)ViewBag.Today;
+}
+<h1>Sağlık geçmişi</h1>
+<form method="get" class="mb-3"><label>Evcil hayvan</label><select name="petId" class="form-select" onchange="this.form.submit()"><option value="">Seçiniz</option>@foreach(var pet in pets){<option value="@pet.Id" selected="@(selected?.Id==pet.Id)">@pet.Name</option>}</select></form>
+@if(selected is not null){
+<h3>Aşı geçmişi</h3><table class="table"><thead><tr><th>Aşı</th><th>Uygulama</th><th>Sonraki doz</th><th>Durum</th></tr></thead><tbody>
+@foreach(var v in vaccinations){var status=v.NextDoseDate is null?"Tamamlandı":v.NextDoseDate.Value<today?"Gecikmiş":v.NextDoseDate.Value<=today.AddDays(30)?"Yaklaşıyor":"Planlandı";<tr><td>@v.VaccineName</td><td>@v.VaccinationDate.ToString("dd.MM.yyyy")</td><td>@v.NextDoseDate?.ToString("dd.MM.yyyy")</td><td>@status</td></tr>}
+</tbody></table>
+<h3>Tamamlanan muayeneler</h3>
+@foreach(var a in examinations){<div class="card mb-2"><div class="card-body"><strong>@a.StartDateTime.ToString("dd.MM.yyyy")</strong><p>@a.ExaminationNote?.Diagnosis</p><small>@a.ExaminationNote?.Treatment</small></div></div>}
+}

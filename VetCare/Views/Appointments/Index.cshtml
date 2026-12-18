@@ -1,0 +1,10 @@
+@model IEnumerable<VetCare.Models.Entities.Appointment>
+@using VetCare.Models.Enums
+@{ ViewData["Title"] = "Randevularım";
+string Status(AppointmentStatus s) => s switch { AppointmentStatus.Pending=>"Bekliyor", AppointmentStatus.Approved=>"Onaylandı", AppointmentStatus.Rejected=>"Reddedildi", AppointmentStatus.Cancelled=>"İptal Edildi", AppointmentStatus.Completed=>"Tamamlandı", _=>s.ToString() };
+}
+<div class="d-flex justify-content-between"><h1>Randevularım</h1><a asp-action="Create" class="btn btn-success">Yeni randevu</a></div>
+@if (TempData["Success"] is string ok) { <div class="alert alert-success">@ok</div> } @if (TempData["Error"] is string err) { <div class="alert alert-danger">@err</div> }
+<table class="table table-striped"><thead><tr><th>Hayvan</th><th>Hizmet</th><th>Veteriner</th><th>Tarih</th><th>Durum</th><th></th></tr></thead><tbody>
+@foreach (var x in Model) { <tr><td>@x.Pet.Name</td><td>@x.Service.Name</td><td>@x.Veterinarian.User.FirstName @x.Veterinarian.User.LastName</td><td>@x.StartDateTime.ToString("dd.MM.yyyy HH:mm")</td><td>@Status(x.Status)</td><td><a asp-action="Details" asp-route-id="@x.Id">Detay</a>@if (x.Status is AppointmentStatus.Pending or AppointmentStatus.Approved) { <a asp-action="Edit" asp-route-id="@x.Id">Düzenle</a> <form asp-action="Cancel" asp-route-id="@x.Id" method="post" class="d-inline"><button class="btn btn-link">İptal</button></form> }</td></tr> }
+</tbody></table>

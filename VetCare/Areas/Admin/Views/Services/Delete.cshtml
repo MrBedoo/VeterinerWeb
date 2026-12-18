@@ -1,0 +1,3 @@
+@model VetCare.Models.Entities.Service
+@{ ViewData["Title"]="Hizmet sil"; }
+<h1>Hizmeti silmek istiyor musunuz?</h1><p>@Model.Name</p><form method="post"><input type="hidden" name="id" value="@Model.Id"/><button class="btn btn-danger">Sil</button> <a asp-action="Index" class="btn btn-secondary">İptal</a></form>

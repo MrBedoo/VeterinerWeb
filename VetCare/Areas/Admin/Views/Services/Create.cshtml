@@ -1,0 +1,4 @@
+@model VetCare.ViewModels.ServiceFormViewModel
+@{ ViewData["Title"]="Hizmet oluştur"; }
+<h1>Yeni hizmet</h1>
+<form method="post"><div asp-validation-summary="ModelOnly" class="text-danger"></div><partial name="_ServiceForm" model="Model"/><button class="btn btn-success">Kaydet</button></form>

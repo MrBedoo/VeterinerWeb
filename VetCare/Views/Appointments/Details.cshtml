@@ -1,0 +1,8 @@
+@model VetCare.Models.Entities.Appointment
+@using VetCare.Models.Enums
+@{ ViewData["Title"] = "Randevu detayı";
+var durum = Model.Status switch { AppointmentStatus.Pending=>"Bekliyor", AppointmentStatus.Approved=>"Onaylandı", AppointmentStatus.Rejected=>"Reddedildi", AppointmentStatus.Cancelled=>"İptal Edildi", AppointmentStatus.Completed=>"Tamamlandı", _=>Model.Status.ToString() };
+}
+<h1>Randevu detayı</h1>
+<dl class="row"><dt class="col-sm-3">Hayvan</dt><dd class="col-sm-9">@Model.Pet.Name</dd><dt class="col-sm-3">Hizmet</dt><dd class="col-sm-9">@Model.Service.Name</dd><dt class="col-sm-3">Veteriner</dt><dd class="col-sm-9">@Model.Veterinarian.User.FirstName @Model.Veterinarian.User.LastName</dd><dt class="col-sm-3">Tarih</dt><dd class="col-sm-9">@Model.StartDateTime.ToString("dd.MM.yyyy HH:mm") - @Model.EndDateTime.ToString("HH:mm")</dd><dt class="col-sm-3">Durum</dt><dd class="col-sm-9">@durum</dd><dt class="col-sm-3">Ücret</dt><dd class="col-sm-9">@Model.Price.ToString("C")</dd></dl>
+<a asp-action="Index" class="btn btn-secondary">Listeye dön</a>

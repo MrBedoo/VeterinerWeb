@@ -1,0 +1,53 @@
+@{
+    ViewData["Title"] = "Hizmet raporu";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h1>Hizmet raporu</h1>
+<div class="row g-3 mb-3">
+    <div class="col-md-3"><label class="form-label">Başlangıç</label><input type="date" id="report-from" class="form-control" /></div>
+    <div class="col-md-3"><label class="form-label">Bitiş</label><input type="date" id="report-to" class="form-control" /></div>
+    <div class="col-md-3 align-self-end"><button type="button" id="load-report" class="btn btn-primary">Raporu yükle</button></div>
+</div>
+<div id="report-error" class="alert alert-danger d-none"></div>
+<div class="table-responsive">
+<table class="table table-striped table-bordered">
+    <thead><tr><th>Hizmet</th><th>Toplam</th><th>Tamamlanan</th><th>İptal edilen</th><th>Toplam hizmet bedeli</th></tr></thead>
+    <tbody id="report-body"></tbody>
+</table>
+</div>
+@section Scripts {
+<script>
+$(function () {
+    $('#load-report').on('click', function () {
+        const from = $('#report-from').val();
+        const to = $('#report-to').val();
+        $('#report-error').addClass('d-none');
+        if (!from || !to) {
+            $('#report-error').text('Başlangıç ve bitiş tarihleri gereklidir.').removeClass('d-none');
+            return;
+        }
+        $.ajax({
+            url: '/api/reports/services',
+            method: 'GET',
+            data: { from: from, to: to },
+            dataType: 'json'
+        }).done(function (rows) {
+            const body = $('#report-body').empty();
+            rows.forEach(function (row) {
+                body.append('<tr><td>' + $('<div>').text(row.serviceName).html() + '</td>' +
+                    '<td>' + row.totalAppointments + '</td>' +
+                    '<td>' + row.completedAppointments + '</td>' +
+                    '<td>' + row.cancelledAppointments + '</td>' +
+                    '<td>' + Number(row.completedRevenue).toLocaleString('tr-TR', { style: 'currency', currency: 'TRY' }) + '</td></tr>');
+            });
+            if (!rows.length) body.append('<tr><td colspan="5" class="text-center">Kayıt bulunamadı.</td></tr>');
+        }).fail(function (xhr) {
+            const message = xhr.responseJSON && xhr.responseJSON.message
+                ? xhr.responseJSON.message
+                : 'Rapor yüklenemedi.';
+            $('#report-error').text(message).removeClass('d-none');
+        });
+    });
+});
+</script>
+}

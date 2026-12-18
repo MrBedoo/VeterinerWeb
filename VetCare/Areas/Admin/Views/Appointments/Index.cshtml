@@ -1,0 +1,6 @@
+@model IEnumerable<VetCare.Models.Entities.Appointment>
+@using VetCare.Models.Enums
+@{ViewData["Title"]="Randevular";}
+<h1>Randevular</h1>
+@if(TempData["Success"] is string ok){<div class="alert alert-success">@ok</div>}
+<table class="table"><thead><tr><th>Hayvan</th><th>Veteriner</th><th>Hizmet</th><th>Tarih</th><th>Durum</th><th>İşlem</th></tr></thead><tbody>@foreach(var x in Model){<tr><td>@x.Pet.Name</td><td>@x.Veterinarian.User.FirstName @x.Veterinarian.User.LastName</td><td>@x.Service.Name</td><td>@x.StartDateTime.ToString("dd.MM.yyyy HH:mm")</td><td>@x.Status</td><td><a asp-action="Details" asp-route-id="@x.Id">Detay</a>@if(x.Status==AppointmentStatus.Pending){<form asp-action="ChangeStatus" method="post" class="d-inline"><input type="hidden" name="id" value="@x.Id"/><input type="hidden" name="status" value="@AppointmentStatus.Approved"/><button class="btn btn-link">Onayla</button></form><form asp-action="ChangeStatus" method="post" class="d-inline"><input type="hidden" name="id" value="@x.Id"/><input type="hidden" name="status" value="@AppointmentStatus.Rejected"/><input name="rejectionReason" class="form-control form-control-sm d-inline" style="width:120px" placeholder="Ret nedeni"/><button class="btn btn-link">Reddet</button></form>}</td></tr>}</tbody></table>

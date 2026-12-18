@@ -29,3 +29,80 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+:root {
+  --vet-green: #28705a;
+  --vet-green-dark: #1f5947;
+  --vet-cream: #f6f1e7;
+  --vet-border: #dde8e2;
+}
+
+body {
+  color: #26332e;
+  background: #fbfcfa;
+}
+
+.navbar { padding-block: .7rem; }
+.navbar-brand { font-size: 1.35rem; }
+.nav-link { font-weight: 600; }
+.container { max-width: 1180px; }
+
+.hero-panel {
+  min-height: 340px;
+  display: flex;
+  align-items: center;
+  border-radius: 1.25rem;
+  padding: clamp(2rem, 7vw, 5rem);
+  background:
+    linear-gradient(120deg, rgba(40,112,90,.96), rgba(40,112,90,.72)),
+    var(--vet-cream);
+  color: #fff;
+  overflow: hidden;
+}
+.hero-panel h1 { max-width: 720px; font-size: clamp(2.2rem, 5vw, 4.25rem); line-height: 1.05; }
+.hero-panel p { max-width: 650px; font-size: 1.1rem; }
+.hero-panel .btn-success { background: #fff; border-color: #fff; color: var(--vet-green-dark); }
+
+.eyebrow {
+  display: block;
+  color: var(--vet-green);
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.hero-panel .eyebrow { color: #dbeade; }
+.section-heading { display: flex; align-items: end; justify-content: space-between; margin-bottom: 1rem; }
+.section-heading h2 { margin-top: .25rem; }
+
+.vet-card {
+  border: 1px solid var(--vet-border);
+  border-radius: .9rem;
+  box-shadow: 0 8px 24px rgba(33, 75, 58, .06);
+}
+.card-body { padding: 1.35rem; }
+
+.table-responsive { border: 1px solid var(--vet-border); border-radius: .75rem; }
+.table { margin-bottom: 0; }
+.table thead th { background: #eef5f1; color: #355447; border-bottom: 0; }
+.table td, .table th { vertical-align: middle; white-space: nowrap; }
+.form-control, .form-select { border-color: #cfddd6; }
+.form-control:focus, .form-select:focus { border-color: #70a391; box-shadow: 0 0 0 .25rem rgba(40,112,90,.12); }
+.list-group-item { border-color: var(--vet-border); }
+.list-group-item:hover { background: #f2f7f4; }
+
+.footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  min-height: 60px;
+  line-height: 60px;
+  background: #fff;
+}
+
+@media (max-width: 767.98px) {
+  .hero-panel { min-height: 300px; padding: 2rem 1.25rem; }
+  .navbar-collapse { margin-top: .75rem; }
+  .table td, .table th { font-size: .875rem; }
+  .container { padding-inline: 1rem; }
+}

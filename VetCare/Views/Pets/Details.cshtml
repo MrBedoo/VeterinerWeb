@@ -1,0 +1,5 @@
+@model VetCare.Models.Entities.Pet
+@{ ViewData["Title"] = "Hayvan detayı"; }
+<h1>@Model.Name</h1>
+<dl class="row"><dt class="col-sm-3">Tür</dt><dd class="col-sm-9">@Model.Species</dd><dt class="col-sm-3">Irk</dt><dd class="col-sm-9">@Model.Breed</dd><dt class="col-sm-3">Doğum tarihi</dt><dd class="col-sm-9">@Model.BirthDate?.ToString("dd.MM.yyyy")</dd><dt class="col-sm-3">Kilo</dt><dd class="col-sm-9">@Model.WeightKg?.ToString("0.##") kg</dd></dl>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Düzenle</a> <a asp-action="Index" class="btn btn-secondary">Listeye dön</a>

@@ -125,6 +125,8 @@ public class DatabaseSeeder(
 
         if (firstVetUser is not null && secondVetUser is not null)
         {
+            await using var demoTransaction = await dbContext.Database.BeginTransactionAsync();
+            var newDemoSchedule = !await dbContext.Veterinarians.AnyAsync(x => x.UserId == firstVetUser.Id);
             var services = await dbContext.Services.OrderBy(x => x.Id).ToListAsync();
             var specialties = await dbContext.Specialties.OrderBy(x => x.Id).ToListAsync();
             var firstVet = await EnsureVeterinarianAsync(firstVetUser, clinic, "Genel muayene ve koruyucu hekimlik.");
@@ -132,8 +134,7 @@ public class DatabaseSeeder(
 
             await EnsureVetLinksAsync(firstVet, services.Take(3), specialties.Take(2));
             await EnsureVetLinksAsync(secondVet, services.Skip(2), specialties.Skip(1));
-            await EnsureAvailabilityAsync(firstVet);
-            await EnsureAvailabilityAsync(secondVet);
+
 
             if (firstOwner is not null && secondOwner is not null)
             {
@@ -165,7 +166,12 @@ public class DatabaseSeeder(
                         Notes = "Örnek aşı kaydı"
                     });
                 }
+
+                if (newDemoSchedule)
+                    await EnsureDemoAppointmentsAsync(pets, firstVet, secondVet, services);
             }
+            await dbContext.SaveChangesAsync();
+            await demoTransaction.CommitAsync();
         }
 
         await dbContext.SaveChangesAsync();
@@ -225,6 +231,7 @@ public class DatabaseSeeder(
         };
         dbContext.Veterinarians.Add(veterinarian);
         await dbContext.SaveChangesAsync();
+        await EnsureAvailabilityAsync(veterinarian);
         return veterinarian;
     }
 
@@ -323,6 +330,67 @@ public class DatabaseSeeder(
         }
 
         return pets;
+    }
+
+    private async Task EnsureDemoAppointmentsAsync(
+        IReadOnlyList<Pet> pets,
+        Veterinarian firstVet,
+        Veterinarian secondVet,
+        IReadOnlyList<Models.Entities.Service> services)
+    {
+        var general = services.Single(x => x.Name == "Genel muayene");
+        var vaccine = services.Single(x => x.Name == "Aşı uygulaması");
+        var dental = services.Single(x => x.Name == "Diş temizliği");
+
+        var examples = new[]
+        {
+            new { Pet = pets[0], Vet = firstVet, Service = general, Start = DateTime.Today.AddDays(2).AddHours(10), Status = Models.Enums.AppointmentStatus.Pending, Notes = "[Demo] Bekleyen randevu" },
+            new { Pet = pets[1], Vet = secondVet, Service = dental, Start = DateTime.Today.AddDays(5).AddHours(11), Status = Models.Enums.AppointmentStatus.Approved, Notes = "[Demo] Onaylanmış randevu" },
+            new { Pet = pets[2], Vet = secondVet, Service = vaccine, Start = DateTime.Today.AddDays(7).AddHours(14), Status = Models.Enums.AppointmentStatus.Rejected, Notes = "[Demo] Reddedilmiş randevu" },
+            new { Pet = pets[0], Vet = firstVet, Service = vaccine, Start = DateTime.Today.AddDays(-7).AddHours(9), Status = Models.Enums.AppointmentStatus.Completed, Notes = "[Demo] Tamamlanmış randevu" },
+            new { Pet = pets[1], Vet = firstVet, Service = general, Start = DateTime.Today.AddDays(-3).AddHours(15), Status = Models.Enums.AppointmentStatus.Cancelled, Notes = "[Demo] İptal edilmiş randevu" }
+        };
+
+        foreach (var example in examples)
+        {
+            if (await dbContext.Appointments.AnyAsync(x => x.OwnerNotes == example.Notes))
+            {
+                continue;
+            }
+
+            var appointment = new Appointment
+            {
+                PetId = example.Pet.Id,
+                VeterinarianId = example.Vet.Id,
+                ServiceId = example.Service.Id,
+                StartDateTime = example.Start,
+                EndDateTime = example.Start.AddMinutes(example.Service.DurationMinutes),
+                DurationMinutes = example.Service.DurationMinutes,
+                Price = example.Service.Price,
+                Status = example.Status,
+                OwnerNotes = example.Notes,
+                RejectionReason = example.Status == Models.Enums.AppointmentStatus.Rejected
+                    ? "Demo kayıt: uygun alternatif ile yeniden randevu oluşturulabilir."
+                    : string.Empty,
+                CreatedAt = DateTime.UtcNow
+            };
+            dbContext.Appointments.Add(appointment);
+            await dbContext.SaveChangesAsync();
+
+            if (example.Status == Models.Enums.AppointmentStatus.Completed)
+            {
+                dbContext.ExaminationNotes.Add(new ExaminationNote
+                {
+                    AppointmentId = appointment.Id,
+                    Symptoms = "Rutin kontrol sırasında belirgin rahatsızlık belirtilmedi.",
+                    Diagnosis = "Genel sağlık durumu iyi.",
+                    Treatment = "Mevcut bakım planına devam edildi.",
+                    Recommendations = "Düzenli beslenme, 12 ay sonra kontrol.",
+                    CreatedAt = DateTime.UtcNow
+                });
+                await dbContext.SaveChangesAsync();
+            }
+        }
     }
 
     private static void EnsureSucceeded(IdentityResult result, string message)

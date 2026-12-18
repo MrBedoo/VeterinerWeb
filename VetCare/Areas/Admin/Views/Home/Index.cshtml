@@ -2,5 +2,21 @@
     ViewData["Title"] = "Yönetim";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
-<h1>Yönetici başlangıç sayfası</h1>
-<p>VetCare yönetim alanına başarıyla giriş yaptınız.</p>
+<div class="section-heading"><div><span class="eyebrow">Yönetim</span><h1>Yönetici başlangıç sayfası</h1></div></div>
+<div class="row g-3 mb-4">
+<div class="col-md-4"><div class="card"><div class="card-body"><h6>Veteriner</h6><h3>@ViewBag.VeterinarianCount</h3></div></div></div>
+<div class="col-md-4"><div class="card"><div class="card-body"><h6>Üye</h6><h3>@ViewBag.MemberCount</h3></div></div></div>
+<div class="col-md-4"><div class="card"><div class="card-body"><h6>Evcil hayvan</h6><h3>@ViewBag.PetCount</h3></div></div></div>
+<div class="col-md-4"><div class="card"><div class="card-body"><h6>Randevu</h6><h3>@ViewBag.AppointmentCount</h3></div></div></div>
+<div class="col-md-4"><div class="card"><div class="card-body"><h6>Bekleyen</h6><h3>@ViewBag.PendingCount</h3></div></div></div>
+</div>
+<div class="list-group">
+<a class="list-group-item" asp-area="Admin" asp-controller="Services" asp-action="Index">Hizmet yönetimi</a>
+<a class="list-group-item" asp-area="Admin" asp-controller="Veterinarians" asp-action="Index">Veteriner yönetimi</a>
+<a class="list-group-item" asp-area="Admin" asp-controller="Members" asp-action="Index">Üye listesi</a>
+<a class="list-group-item" asp-area="Admin" asp-controller="Pets" asp-action="Index">Evcil hayvanlar</a>
+<a class="list-group-item" asp-area="Admin" asp-controller="Appointments" asp-action="Index">Randevular</a>
+<a class="list-group-item" asp-area="Admin" asp-controller="Vaccinations" asp-action="Index">Aşı kayıtları</a>
+<a class="list-group-item" asp-area="Admin" asp-controller="Clinic" asp-action="Index">Klinik yönetimi</a>
+<a class="list-group-item" asp-area="Admin" asp-controller="Reports" asp-action="Index">Hizmet raporu</a>
+</div>

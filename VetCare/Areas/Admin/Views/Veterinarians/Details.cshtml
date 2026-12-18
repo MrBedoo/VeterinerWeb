@@ -1,0 +1,7 @@
+@model VetCare.Models.Entities.Veterinarian
+@{ViewData["Title"]="Veteriner detayı";}
+<h1>@Model.User.FirstName @Model.User.LastName</h1><p>@Model.Biography</p><p>Durum: @(Model.IsActive?"Aktif":"Pasif")</p>
+<h3>Uzmanlıklar</h3><ul>@foreach(var x in Model.VeterinarianSpecialties){<li>@x.Specialty.Name</li>}</ul>
+<h3>Hizmetler</h3><ul>@foreach(var x in Model.VeterinarianServices){<li>@x.Service.Name</li>}</ul>
+<partial name="_WorkingHours" model="Model" />
+<a asp-action="Index" class="btn btn-secondary">Listeye dön</a>

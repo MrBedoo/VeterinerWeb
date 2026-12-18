@@ -1,0 +1,5 @@
+@model IEnumerable<VetCare.Models.Entities.VaccinationRecord>
+@{ViewData["Title"]="Aşı kayıtları";}
+@if (TempData["Success"] is string success) { <p role="status" class="alert alert-success">@success</p> }
+@if (TempData["Error"] is string error) { <p role="alert" class="alert alert-danger">@error</p> }
+<div class="d-flex justify-content-between"><h1>Aşı kayıtları</h1><a asp-action="Create" class="btn btn-success">Yeni kayıt</a></div><table class="table"><thead><tr><th>Hayvan</th><th>Aşı</th><th>Uygulama</th><th>Sonraki doz</th><th></th></tr></thead><tbody>@foreach(var x in Model){<tr><td>@x.Pet.Name</td><td>@x.VaccineName</td><td>@x.VaccinationDate.ToString("dd.MM.yyyy")</td><td>@x.NextDoseDate?.ToString("dd.MM.yyyy")</td><td><a asp-area="" asp-controller="Vaccinations" asp-action="Edit" asp-route-id="@x.Id">Düzenle</a><form asp-action="Delete" method="post"><input type="hidden" name="id" value="@x.Id"/><button class="btn btn-link">Sil</button></form></td></tr>}</tbody></table>

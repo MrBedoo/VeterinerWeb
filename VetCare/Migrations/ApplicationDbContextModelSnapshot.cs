@@ -364,6 +364,36 @@ namespace VetCare.Migrations
                     b.ToTable("ExaminationNotes");
                 });
 
+            modelBuilder.Entity("VetCare.Models.Entities.McpAccessToken", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("ExpiresAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("TokenHash")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TokenHash")
+                        .IsUnique();
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("McpAccessTokens");
+                });
+
             modelBuilder.Entity("VetCare.Models.Entities.Pet", b =>
                 {
                     b.Property<int>("Id")
@@ -669,6 +699,17 @@ namespace VetCare.Migrations
                         .IsRequired();
 
                     b.Navigation("Appointment");
+                });
+
+            modelBuilder.Entity("VetCare.Models.Entities.McpAccessToken", b =>
+                {
+                    b.HasOne("VetCare.Models.Entities.ApplicationUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("VetCare.Models.Entities.Pet", b =>

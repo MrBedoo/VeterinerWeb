@@ -1,0 +1,44 @@
+@model VetCare.Models.Entities.Veterinarian
+@using System.Globalization
+@{
+    var days = Enumerable.Range(1, 7).Select(n => (DayOfWeek)(n % 7));
+    var culture = CultureInfo.GetCultureInfo("tr-TR");
+}
+<h2>Haftalık çalışma saatleri</h2>
+@if (TempData["ScheduleMessage"] is string message)
+{
+    <p role="status" class="alert alert-info">@message</p>
+}
+@foreach (var range in Model.Availabilities.OrderBy(x => ((int)x.DayOfWeek + 6) % 7).ThenBy(x => x.StartTime))
+{
+    <div class="d-flex align-items-end gap-2 mb-2 flex-wrap">
+        <form asp-action="SaveHours" asp-route-id="@Model.Id" method="post" class="d-flex align-items-end gap-2 flex-wrap">
+            <input type="hidden" name="rangeId" value="@range.Id" />
+            <label>Gün<select class="form-select" name="day" required>
+                @foreach (var day in days)
+                {
+                    <option value="@day" selected="@(day == range.DayOfWeek)">@culture.DateTimeFormat.GetDayName(day)</option>
+                }
+            </select></label>
+            <label>Başlangıç<input class="form-control" type="time" name="start" value="@range.StartTime.ToString("HH:mm")" required /></label>
+            <label>Bitiş<input class="form-control" type="time" name="end" value="@range.EndTime.ToString("HH:mm")" required /></label>
+            <button class="btn btn-outline-primary">Güncelle</button>
+        </form>
+        <form asp-action="RemoveHours" asp-route-id="@Model.Id" method="post">
+            <input type="hidden" name="rangeId" value="@range.Id" />
+            <button class="btn btn-outline-danger">Kaldır</button>
+        </form>
+    </div>
+}
+<h3 class="h5 mt-3">Çalışma aralığı ekle</h3>
+<form asp-action="SaveHours" asp-route-id="@Model.Id" method="post" class="d-flex align-items-end gap-2 flex-wrap mb-3">
+    <label>Gün<select class="form-select" name="day" required>
+        @foreach (var day in days)
+        {
+            <option value="@day">@culture.DateTimeFormat.GetDayName(day)</option>
+        }
+    </select></label>
+    <label>Başlangıç<input class="form-control" type="time" name="start" required /></label>
+    <label>Bitiş<input class="form-control" type="time" name="end" required /></label>
+    <button class="btn btn-success">Aralık ekle</button>
+</form>

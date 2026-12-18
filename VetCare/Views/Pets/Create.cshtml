@@ -1,0 +1,8 @@
+@model VetCare.ViewModels.PetFormViewModel
+@{ ViewData["Title"] = "Hayvan ekle"; }
+<h1>Hayvan ekle</h1>
+<form method="post">
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<partial name="_PetForm" model="Model" />
+<button class="btn btn-success" type="submit">Kaydet</button>
+</form>

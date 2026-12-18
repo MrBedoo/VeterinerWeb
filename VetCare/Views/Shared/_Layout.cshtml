@@ -23,6 +23,8 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Ana Sayfa</a>
                         </li>
+                        <li class="nav-item"><a class="nav-link text-dark" href="/#hizmetler">Hizmetler</a></li>
+                        <li class="nav-item"><a class="nav-link text-dark" href="/#veterinerler">Veterinerler</a></li>
                         @if (User.IsInRole("Admin"))
                         {
                             <li class="nav-item"><a class="nav-link" asp-area="Admin" asp-controller="Home" asp-action="Index">Yönetim</a></li>
@@ -34,12 +36,16 @@
                         @if (User.IsInRole("Member"))
                         {
                             <li class="nav-item"><a class="nav-link" asp-area="" asp-controller="Home" asp-action="Member">Hesabım</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Pets" asp-action="Index">Hayvanlarım</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Appointments" asp-action="Index">Randevularım</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Health" asp-action="Index">Sağlık geçmişi</a></li>
                         }
                     </ul>
                     <ul class="navbar-nav">
                         @if (User.Identity?.IsAuthenticated == true)
                         {
                             <li class="nav-item"><span class="nav-link">@User.Identity.Name</span></li>
+                            <li class="nav-item"><a class="nav-link" asp-area="Identity" asp-controller="Account" asp-action="Mcp">MCP token</a></li>
                             <li class="nav-item">
                                 <form asp-area="Identity" asp-controller="Account" asp-action="Logout" method="post">
                                     <button class="btn btn-outline-secondary btn-sm mt-1" type="submit">Çıkış</button>
@@ -70,6 +76,8 @@
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

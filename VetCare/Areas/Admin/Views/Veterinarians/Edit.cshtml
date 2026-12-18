@@ -1,0 +1,3 @@
+@model VetCare.ViewModels.VeterinarianFormViewModel
+@{ViewData["Title"]="Veteriner düzenle";}
+<h1>Veteriner düzenle</h1><form method="post"><input type="hidden" asp-for="Id"/><div asp-validation-summary="ModelOnly" class="text-danger"></div><partial name="_VeterinarianForm" model="Model"/><button class="btn btn-primary">Kaydet</button></form>

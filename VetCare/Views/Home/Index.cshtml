@@ -1,23 +1,101 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@using VetCare.Models.Entities
+@{
+    ViewData["Title"] = "Ana Sayfa";
+    var clinic = ViewBag.Clinic as Clinic;
+    var services = ViewBag.Services as List<Service> ?? new();
+    var veterinarians = ViewBag.Veterinarians as List<Veterinarian> ?? new();
 }
 
-<div class="p-5 mb-4 bg-light rounded-3">
-    <div class="container-fluid py-3">
-        <h1 class="display-5 fw-bold">VetCare'e hoş geldiniz</h1>
-        <p class="col-md-8 fs-5">Sakarya'daki kliniğimizde evcil dostlarınızın sağlık ve bakım süreçlerini kolayca takip edin.</p>
+<section class="hero-panel mb-5">
+    <div>
+        <span class="eyebrow">Veteriner kliniği</span>
+        <h1>Evcil dostunuz için güvenli ve kolay bakım</h1>
+        <p>Randevu alın, aşı takvimini takip edin ve muayene geçmişinizi tek ekrandan yönetin.</p>
         @if (User.Identity?.IsAuthenticated == true)
         {
-            <a class="btn btn-success btn-lg" asp-action="Member">Hesabıma git</a>
+            <a class="btn btn-success btn-lg" asp-controller="Appointments" asp-action="Create">Randevu al</a>
         }
         else
         {
-            <a class="btn btn-success btn-lg" asp-area="Identity" asp-controller="Account" asp-action="Register">Hemen üye olun</a>
+            <a class="btn btn-success btn-lg" asp-area="Identity" asp-controller="Account" asp-action="Register">Hemen üye ol</a>
         }
     </div>
-</div>
-<div class="row g-3">
-    <div class="col-md-4"><div class="card h-100"><div class="card-body"><h2 class="h5">Sağlık takibi</h2><p class="mb-0">Muayene ve aşı kayıtlarınızı tek yerde tutun.</p></div></div></div>
-    <div class="col-md-4"><div class="card h-100"><div class="card-body"><h2 class="h5">Randevu planlama</h2><p class="mb-0">Veteriner kliniği hizmetleri için randevularınızı yönetin.</p></div></div></div>
-    <div class="col-md-4"><div class="card h-100"><div class="card-body"><h2 class="h5">Güvenli hesap</h2><p class="mb-0">Her üye yalnızca kendi evcil hayvan kayıtlarını görür.</p></div></div></div>
-</div>
+</section>
+
+<section class="mb-5" id="hizmetler">
+    <div class="section-heading"><div><span class="eyebrow">Hizmetler</span><h2>Klinik hizmetleri</h2></div></div>
+    <div class="row g-3">
+        @foreach (var service in services)
+        {
+            <div class="col-md-6 col-xl-4">
+                <article class="card vet-card h-100">
+                    <div class="card-body">
+                        <h3 class="h5">@service.Name</h3>
+                        <p class="text-secondary">@service.Description</p>
+                        <div class="d-flex justify-content-between small"><span>@service.DurationMinutes dakika</span><strong>@service.Price.ToString("C0")</strong></div>
+                    </div>
+                </article>
+            </div>
+        }
+    </div>
+</section>
+
+<section class="mb-5" id="veterinerler">
+    <div class="section-heading"><div><span class="eyebrow">Ekibimiz</span><h2>Veterinerlerimiz</h2></div></div>
+    <div class="row g-3">
+        @foreach (var veterinarian in veterinarians)
+        {
+            <div class="col-md-6">
+                <article class="card vet-card h-100">
+                    <div class="card-body">
+                        <h3 class="h5">Dr. @veterinarian.User.FirstName @veterinarian.User.LastName</h3>
+                        <p class="text-secondary">@veterinarian.Biography</p>
+                        @if (veterinarian.VeterinarianSpecialties.Any())
+                        {
+                            <div class="d-flex flex-wrap gap-2">
+                                @foreach (var link in veterinarian.VeterinarianSpecialties)
+                                {
+                                    <span class="badge rounded-pill text-bg-light">@link.Specialty.Name</span>
+                                }
+                            </div>
+                        }
+                    </div>
+                </article>
+            </div>
+        }
+    </div>
+</section>
+
+<section class="mb-4" id="klinik">
+    <div class="row g-3">
+        <div class="col-lg-7">
+            <article class="card vet-card h-100">
+                <div class="card-body">
+                    <span class="eyebrow">Klinik</span>
+                    <h2 class="h4 mt-2">@(clinic?.Name ?? "VetCare Kliniği")</h2>
+                    <p class="mb-1">@clinic?.Address</p>
+                    <p class="mb-0">@clinic?.Phone</p>
+                </div>
+            </article>
+        </div>
+        <div class="col-lg-5">
+            <article class="card vet-card h-100">
+                <div class="card-body">
+                    <span class="eyebrow">Çalışma saatleri</span>
+                    @if (clinic?.WorkingHours != null)
+                    {
+                        <ul class="list-unstyled mb-0 mt-3">
+                            @foreach (var hour in clinic.WorkingHours.OrderBy(x => x.DayOfWeek))
+                            {
+                                <li class="d-flex justify-content-between py-1">
+                                    <span>@System.Globalization.CultureInfo.GetCultureInfo("tr-TR").DateTimeFormat.GetDayName(hour.DayOfWeek)</span>
+                                    <strong>@(hour.IsClosed ? "Kapalı" : $"{hour.StartTime:HH:mm} - {hour.EndTime:HH:mm}")</strong>
+                                </li>
+                            }
+                        </ul>
+                    }
+                </div>
+            </article>
+        </div>
+    </div>
+</section>

@@ -2,5 +2,11 @@
     ViewData["Title"] = "Veteriner paneli";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
-<h1>Veteriner başlangıç sayfası</h1>
-<p>Veteriner paneline başarıyla giriş yaptınız.</p>
+<div class="section-heading"><div><span class="eyebrow">Veteriner paneli</span><h1>Günlük hasta işleri</h1></div></div>
+<div class="row g-3 mb-3">
+<div class="col-md-4"><div class="card"><div class="card-body"><h6>Tüm randevular</h6><h3>@(ViewBag.AppointmentCount ?? 0)</h3></div></div></div>
+<div class="col-md-4"><div class="card"><div class="card-body"><h6>Bekleyen</h6><h3>@(ViewBag.PendingCount ?? 0)</h3></div></div></div>
+<div class="col-md-4"><div class="card"><div class="card-body"><h6>Bugün</h6><h3>@(ViewBag.TodayCount ?? 0)</h3></div></div></div>
+</div>
+<a class="btn btn-primary" asp-area="Veterinarian" asp-controller="Appointments" asp-action="Index">Randevularım</a>
+<a class="btn btn-outline-primary" asp-area="Veterinarian" asp-controller="Vaccinations" asp-action="Index">Aşı kayıtları</a>

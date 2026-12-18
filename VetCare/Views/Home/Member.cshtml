@@ -1,5 +1,10 @@
 @{
     ViewData["Title"] = "Üye hesabı";
 }
-<h1>Üye başlangıç sayfası</h1>
-<p>Hoş geldiniz. Randevu ve evcil hayvan takip özellikleri sonraki aşamalarda eklenecektir.</p>
+<div class="section-heading"><div><span class="eyebrow">Üye paneli</span><h1>Merhaba, sağlığınızın kontrolü burada</h1></div></div>
+<div class="row g-3">
+    <div class="col-md-6 col-xl-4"><a class="text-decoration-none" asp-controller="Pets" asp-action="Index"><article class="card vet-card h-100"><div class="card-body"><span class="eyebrow">Hayvanlar</span><h2 class="h5 mt-2 text-dark">Evcil hayvanlarım</h2><p class="text-secondary mb-0">Hayvan bilgilerini görüntüle ve güncelle.</p></div></article></a></div>
+    <div class="col-md-6 col-xl-4"><a class="text-decoration-none" asp-controller="Appointments" asp-action="Index"><article class="card vet-card h-100"><div class="card-body"><span class="eyebrow">Randevular</span><h2 class="h5 mt-2 text-dark">Randevularım</h2><p class="text-secondary mb-0">Geçmiş ve yaklaşan randevuları yönet.</p></div></article></a></div>
+    <div class="col-md-6 col-xl-4"><a class="text-decoration-none" asp-controller="Appointments" asp-action="Create"><article class="card vet-card h-100"><div class="card-body"><span class="eyebrow">Yeni kayıt</span><h2 class="h5 mt-2 text-dark">Yeni randevu</h2><p class="text-secondary mb-0">Hizmet, veteriner ve uygun saat seç.</p></div></article></a></div>
+    <div class="col-md-6 col-xl-4"><a class="text-decoration-none" asp-controller="Health" asp-action="Index"><article class="card vet-card h-100"><div class="card-body"><span class="eyebrow">Sağlık</span><h2 class="h5 mt-2 text-dark">Aşı ve muayene geçmişi</h2><p class="text-secondary mb-0">Geçmiş kayıtları ve sonraki dozları izle.</p></div></article></a></div>
+</div>

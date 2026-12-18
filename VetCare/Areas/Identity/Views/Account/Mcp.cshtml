@@ -1,0 +1,26 @@
+@{
+    ViewData["Title"] = "MCP erişim tokeni";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h1>MCP erişim tokeni</h1>
+<p>Bu token MCP istemcinizde <code>Authorization: Bearer &lt;token&gt;</code> biçiminde kullanılır.</p>
+<form asp-area="Identity" asp-controller="Account" asp-action="CreateMcpToken" method="post" class="mb-4">
+    @Html.AntiForgeryToken()
+    <div class="row g-2 align-items-end">
+        <div class="col-md-3">
+            <label class="form-label" for="expires">Geçerlilik (dakika)</label>
+            <input class="form-control" type="number" id="expires" name="expiresInMinutes" min="5" max="1440" value="60" />
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-primary">Yeni token oluştur</button>
+        </div>
+    </div>
+</form>
+@if (TempData["McpToken"] is string token)
+{
+    <div class="alert alert-warning">
+        <strong>Bu açık tokenı güvenli saklayın. Sayfa yenilendiğinde tekrar görüntülenmez.</strong>
+        <pre class="mt-2 mb-0">@token</pre>
+        <small>Geçerlilik: @TempData["McpExpires"] dakika</small>
+    </div>
+}

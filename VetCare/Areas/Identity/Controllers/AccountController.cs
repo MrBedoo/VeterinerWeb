@@ -3,13 +3,17 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using VetCare.Models.Entities;
 using VetCare.ViewModels;
+using VetCare.Data;
+using System.Security.Cryptography;
+using System.Text;
 
 namespace VetCare.Areas.Identity.Controllers;
 
 [Area("Identity")]
 public class AccountController(
     UserManager<ApplicationUser> userManager,
-    SignInManager<ApplicationUser> signInManager) : Controller
+    SignInManager<ApplicationUser> signInManager,
+    ApplicationDbContext db) : Controller
 {
     [AllowAnonymous]
     public IActionResult Register() => View(new RegisterViewModel());
@@ -101,4 +105,31 @@ public class AccountController(
 
     [AllowAnonymous]
     public IActionResult AccessDenied() => View();
+
+    [Authorize]
+    [HttpGet]
+    public IActionResult Mcp() => View();
+
+    [Authorize]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> CreateMcpToken(int expiresInMinutes = 60)
+    {
+        var user = await userManager.GetUserAsync(User);
+        if (user is null) return Unauthorized();
+        expiresInMinutes = expiresInMinutes is >= 5 and <= 1440 ? expiresInMinutes : 60;
+        var plainToken = Convert.ToHexString(RandomNumberGenerator.GetBytes(32)).ToLowerInvariant();
+        var hash = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(plainToken)));
+        db.McpAccessTokens.Add(new McpAccessToken
+        {
+            UserId = user.Id,
+            TokenHash = hash,
+            CreatedAtUtc = DateTime.UtcNow,
+            ExpiresAtUtc = DateTime.UtcNow.AddMinutes(expiresInMinutes)
+        });
+        await db.SaveChangesAsync();
+        TempData["McpToken"] = plainToken;
+        TempData["McpExpires"] = expiresInMinutes;
+        return RedirectToAction(nameof(Mcp));
+    }
 }

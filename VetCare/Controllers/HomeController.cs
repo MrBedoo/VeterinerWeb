@@ -1,14 +1,32 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using VetCare.Data;
 using VetCare.Models;
 
 namespace VetCare.Controllers;
 
-public class HomeController : Controller
+public class HomeController(ApplicationDbContext db) : Controller
 {
-    public IActionResult Index()
+    public async Task<IActionResult> Index()
     {
+        ViewBag.Clinic = await db.Clinics
+            .Include(x => x.WorkingHours)
+            .AsNoTracking()
+            .FirstOrDefaultAsync();
+        ViewBag.Services = await db.Services
+            .AsNoTracking()
+            .Where(x => x.IsActive)
+            .OrderBy(x => x.Name)
+            .ToListAsync();
+        ViewBag.Veterinarians = await db.Veterinarians
+            .Include(x => x.User)
+            .Include(x => x.VeterinarianSpecialties).ThenInclude(x => x.Specialty)
+            .AsNoTracking()
+            .Where(x => x.IsActive)
+            .OrderBy(x => x.User.FirstName)
+            .ToListAsync();
         return View();
     }
 

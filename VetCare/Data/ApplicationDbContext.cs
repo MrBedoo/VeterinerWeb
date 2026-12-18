@@ -19,6 +19,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     public DbSet<VaccinationRecord> VaccinationRecords => Set<VaccinationRecord>();
     public DbSet<Appointment> Appointments => Set<Appointment>();
     public DbSet<ExaminationNote> ExaminationNotes => Set<ExaminationNote>();
+    public DbSet<McpAccessToken> McpAccessTokens => Set<McpAccessToken>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -79,5 +80,10 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
         builder.Entity<ExaminationNote>()
             .HasOne(x => x.Appointment).WithOne(x => x.ExaminationNote)
             .HasForeignKey<ExaminationNote>(x => x.AppointmentId).OnDelete(DeleteBehavior.Cascade);
+        builder.Entity<McpAccessToken>()
+            .HasIndex(x => x.TokenHash).IsUnique();
+        builder.Entity<McpAccessToken>()
+            .HasOne(x => x.User).WithMany()
+            .HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Cascade);
     }
 }
